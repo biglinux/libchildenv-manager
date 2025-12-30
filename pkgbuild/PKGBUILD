@@ -1,7 +1,7 @@
-# Maintainer: Barnabé di Kartola <barnabedikartola@gmail.com>
+# Maintainer: Bruno Goncalves <bigbruno@gmail.com>
 
-pkgname=biglinux-package-template
-pkgdesc="Package template for biglinux"
+pkgname=libchildenv-manager
+pkgdesc="Trying to bring some sanity to resource consumption."
 # depends=('')
 # makedepends=('')
 # conflicts=('')
