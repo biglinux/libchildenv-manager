@@ -1,0 +1,25 @@
+[Unit]
+Description=KDE Plasma Workspace
+After=plasma-ksmserver.service plasma-kcminit.service
+PartOf=graphical-session.target
+StartLimitIntervalSec=60s
+StartLimitBurst=20
+
+[Service]
+ExecStart=/usr/bin/plasmashell --no-respawn
+Environment=LD_PRELOAD=libchildenv.so:libtcmalloc_minimal.so:libeatmydata.so
+Environment=CHILD_ENV_RULES=LD_PRELOAD,TCMALLOC_AGGRESSIVE_DECOMMIT,QSG_USE_SIMPLE_ANIMATION_DRIVER,QSG_NO_VSYNC,__NV_DISABLE_EXPLICIT_SYNC,CHILD_ENV_RULES,__GL_YIELD,GLIBC_TUNABLES
+Environment=TCMALLOC_AGGRESSIVE_DECOMMIT=1
+Environment=GLIBC_TUNABLES=glibc.pthread.rseq=0
+Environment=__GL_YIELD=USLEEP
+Environment=QSG_USE_SIMPLE_ANIMATION_DRIVER=1
+Environment=QSG_NO_VSYNC=1
+Environment=__NV_DISABLE_EXPLICIT_SYNC=1
+Restart=on-failure
+Type=dbus
+BusName=org.kde.plasmashell
+Slice=session.slice
+TimeoutSec=40sec
+
+[Install]
+WantedBy=plasma-core.target
